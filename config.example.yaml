@@ -1,0 +1,53 @@
+server:
+  host: 127.0.0.1 # Use 0.0.0.0 with AI_USAGE_BOARD_TOKEN for Tailscale / mobile PWA access
+  port: 4321
+  refreshIntervalSeconds: 60
+  authTokenEnv: AI_USAGE_BOARD_TOKEN
+
+# Primary data engine on macOS / Linux (covers Claude, Antigravity, Gemini, Cursor, Grok, +110 more)
+codexbar:
+  enabled: true
+  mode: cli # or "serve"
+  cliPath: codexbar
+  allAccounts: true
+  # Optional filter:
+  # includeProviders: [claude, antigravity, gemini, cursor, grok]
+
+# Cross-platform Claude OAuth adapter (great on Windows or when not using CodexBar)
+claudeNative:
+  enabled: false
+  credentialsPath: ~/.claude/.credentials.json
+  # Multi-account example:
+  # accounts:
+  #   - id: personal
+  #     label: Personal
+  #     plan: Max 5x
+  #     credentialsPath: ~/.claude/.credentials.json
+  #   - id: work
+  #     label: Work
+  #     plan: Pro
+  #     tokenEnv: CLAUDE_WORK_OAUTH_TOKEN
+
+# Magic Patterns (no public credits API yet — editable directly in the UI)
+magicpatterns:
+  enabled: true
+  plan: Starter
+  accountLabel: Design Workspace
+  usedCredits: 0
+  monthlyLimit: 1000
+  rolloverCredits: 0
+  billingDayOfMonth: 1
+
+# Add any custom HTTP JSON provider without writing code:
+# customHttp:
+#   - id: openrouter
+#     name: OpenRouter
+#     plan: Pay-as-you-go
+#     url: https://openrouter.ai/api/v1/credits
+#     secretEnv: OPENROUTER_API_KEY
+#     mappings:
+#       - id: credits
+#         label: Credits
+#         unit: USD
+#         usedPath: data.total_usage
+#         limitPath: data.total_credits

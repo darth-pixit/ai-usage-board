@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AI Usage Board",
+  "version": "0.1.0",
+  "identifier": "dev.darthpixit.aiusageboard",
+  "build": {
+    "devUrl": "http://127.0.0.1:4321",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AI Usage Board",
+        "width": 1060,
+        "height": 720,
+        "visible": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all"
+  }
+}

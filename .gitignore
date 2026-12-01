@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.DS_Store
+*.log
+config.yaml
+config.json
+.env
+apps/tray/src-tauri/target

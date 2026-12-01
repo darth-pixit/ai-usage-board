@@ -1,0 +1,21 @@
+{
+  "name": "ai-usage-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One clean board for all your AI subscriptions: live limits, usage, and reset times across Claude, Gemini, Antigravity, Cursor, Grok, Magic Patterns and more.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ai-usage-board/core && npm run build -w @ai-usage-board/adapters && npm run build -w @ai-usage-board/web && npm run build -w @ai-usage-board/server",
+    "test": "npm test -w @ai-usage-board/core && npm test -w @ai-usage-board/adapters",
+    "dev": "npm run dev -w @ai-usage-board/server",
+    "demo": "AI_USAGE_BOARD_DEMO=1 npm run dev -w @ai-usage-board/server",
+    "mcp": "node apps/server/dist/mcp-stdio.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
